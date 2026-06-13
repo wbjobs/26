@@ -54,7 +54,7 @@ async function buildFromSource(blob, mods) {
     function get_file(path) {
         let current = zipfile
         for (const chunk of path.split("/").slice(0, -1)) {
-            current = zipfile.folder(chunk)
+            current = current.folder(chunk)
         }
         return current.file(path.split("/").at(-1)).async("string")
     }

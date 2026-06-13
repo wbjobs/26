@@ -29,7 +29,7 @@ async function loadCachedGame(key="vanilla") {
         };
         getReq.onerror = () => {
             db.close()
-            reject(putReq.error)
+            reject(getReq.error)
         };
     });
 }
@@ -93,6 +93,7 @@ async function listCachedVersions() {
         }
         cursor.onerror = () => {
             db.close()
+            rej(cursor.error)
         }
     })
 }
