@@ -308,7 +308,7 @@ async function loadVersion(versionId) {
         const promises = []
 
         for (const [name, data] of Object.entries(zip_contents)) {
-            store.add(data, name)
+            promises.push(store.add(data, name))
         }
 
         await Promise.all(promises);
